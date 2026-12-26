@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Motion from '@/components/Motion';
 import SiteHeader from '@/components/SiteHeader';
 import StructuredData from '@/components/StructuredData';
-import { About, Agency, Contact, Footer, Hero, Marquee, Process, Projects, Services, Testimonials } from '@/components/Sections';
+import { About, Contact, Footer, Hero, Marquee, Process, Projects, Services, Testimonials } from '@/components/Sections';
 import { profile, seo } from '@/content/site';
 import { isContactConfigured } from '@/lib/contact';
 
@@ -50,7 +50,6 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Projects />
-        <Agency />
         <Services />
         <About />
         <Process />

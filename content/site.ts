@@ -34,27 +34,22 @@ export type Testimonial = { quote: string; name: string; role: string };
 
 export const profile = {
   name: 'Ali Khan',
-  role: 'Full-Stack Developer & Founder of Brandox Digital',
+  role: 'Full-Stack Developer',
   /** Used as `jobTitle` in the structured data. */
   jobTitle: 'Full-Stack Developer',
-  /**
-   * Hero headline lines. `hidden` text is read by screen readers and search engines but not shown,
-   * so the H1 reads “Ali Khan, Founder & Full-Stack Developer” while the design stays the same.
-   */
-  heroTitle: [{ text: 'Founder &' }, { hidden: 'Full-Stack ', text: 'Developer' }] as { text: string; hidden?: string }[],
+  /** Hero headline lines; with the name before them the H1 reads “Ali Khan, Full-Stack Developer”. */
+  heroTitle: ['Full-Stack', 'Developer'],
   heroStatement: ['Websites', 'That Grow', 'Business'],
   greeting: 'Hi, I’m Ali Khan',
   intro: 'I build e-commerce stores, ERP systems and POS software that help businesses sell more.',
   about:
-    'I’m Ali Khan, a full-stack developer in Peshawar, Pakistan, and the founder and CEO of Brandox Digital, a web and software agency. I build e-commerce websites, ERP systems and POS software, and help clinics, schools, shops, consultancies and showrooms with fast, mobile-first websites that turn visitors into calls, WhatsApp chats and walk-ins.',
+    'I’m Ali Khan, a full-stack developer in Peshawar, Pakistan. I build e-commerce websites, ERP systems and POS software, and help clinics, schools, shops, consultancies and showrooms with fast, mobile-first websites that turn visitors into calls, WhatsApp chats and walk-ins.',
   /** Public GitHub profile — linked in About, the hero/footer social links and the structured data. */
   github: 'https://github.com/Alikhandev-pk',
-  /** Founder page on the Brandox Digital website. */
-  founderPage: 'https://brandox.digital/founder/ali-khan',
   /** Official photo: hero arch, About Me and the Contact section. */
   portrait: {
     src: '/images/ali-khan-web-developer-peshawar.jpg',
-    alt: 'Ali Khan, full-stack developer in Peshawar and founder of Brandox Digital, in a dark blazer and white shirt',
+    alt: 'Ali Khan, full-stack developer in Peshawar, in a dark blazer and white shirt',
     width: 1122,
     height: 1402,
   } satisfies Img,
@@ -67,43 +62,8 @@ export const profile = {
 export const seo = {
   title: 'Ali Khan | Full-Stack Developer in Peshawar',
   description:
-    'Ali Khan is a full-stack developer in Peshawar and founder of Brandox Digital. Explore his e-commerce, ERP and POS projects and find him on GitHub.',
+    'Ali Khan is a full-stack developer in Peshawar. Explore his e-commerce, ERP and POS projects and find him on GitHub.',
   shareImage: { url: '/og-image.png', width: 1200, height: 630, alt: 'Ali Khan, full-stack developer in Peshawar' },
-};
-
-/* ------------------------------------------------------------------ */
-/* Agency                                                              */
-/* ------------------------------------------------------------------ */
-
-export const agency = {
-  name: 'Brandox Digital',
-  url: 'https://brandox.digital',
-  tagline: 'We build websites & software that grow your business.',
-  description:
-    'The agency I founded to take local businesses online — from a first website to full web apps and POS software. Fixed prices, mockups before code and real support after launch.',
-  logo: { src: '/images/work/brandox-logo.svg', alt: 'Brandox Digital logo', width: 435, height: 390 } satisfies Img,
-  industries: [
-    'Clinics',
-    'Schools & academies',
-    'Restaurants',
-    'Pharmacies',
-    'Real estate',
-    'Visa & education consultants',
-    'Shops & showrooms',
-  ],
-  product: {
-    name: 'Brandox POS',
-    status: 'In development',
-    description: 'Billing and stock software for shops, pharmacies and stores.',
-    features: [
-      'Works offline',
-      'Urdu & English',
-      'Bills on WhatsApp',
-      'Udhaar (credit) tracking',
-      'Low-stock & expiry alerts',
-      'Daily profit report',
-    ],
-  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -146,7 +106,7 @@ export const extraServices: string[] = [
 
 export const contact = {
   /** Empty = no email shown anywhere. */
-  email: 'info.brandoxdigital.pk@gmail.com',
+  email: '',
   /** Digits only, with country code — used for wa.me links. */
   whatsapp: '923340998222',
   whatsappLabel: '+92 334 0998222',
@@ -164,8 +124,8 @@ export type SocialLabel = 'WhatsApp' | 'Instagram' | 'Facebook' | 'GitHub' | 'Li
 /** Only links with a URL are shown. Empty ones are hidden automatically. */
 export const socials: { label: SocialLabel; url: string }[] = [
   { label: 'WhatsApp', url: whatsappLink() },
-  { label: 'Instagram', url: 'https://www.instagram.com/brandoxdigital/' },
-  { label: 'Facebook', url: 'https://www.facebook.com/brandoxdigital' },
+  { label: 'Instagram', url: '' },
+  { label: 'Facebook', url: '' },
   { label: 'GitHub', url: profile.github },
   { label: 'LinkedIn', url: '' }, // e.g. 'https://www.linkedin.com/in/your-profile'
 ];
@@ -187,7 +147,7 @@ export const skills: string[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Work — real client projects delivered through Brandox Digital      */
+/* Work — real client projects                                         */
 /* ------------------------------------------------------------------ */
 
 export const projects: Project[] = [
@@ -208,7 +168,6 @@ export const projects: Project[] = [
       scroll: true,
     },
     url: 'https://visa-consultancy.com',
-    caseStudy: 'https://brandox.digital/work/visa-consultancy-experts',
   },
   {
     title: 'Zindabad Electronics',
@@ -228,24 +187,6 @@ export const projects: Project[] = [
       scroll: true,
     },
     url: 'https://zindabadelectronics.com/',
-    caseStudy: 'https://brandox.digital/work/zindabad-electronics',
-  },
-  {
-    title: 'Brandox Digital',
-    category: 'My own agency website',
-    description: 'My agency’s home: clear packages, real case studies and WhatsApp-first contact.',
-    highlights: [
-      'Service packages with clear starting prices',
-      'Case studies for every client project',
-      'Waitlist for the upcoming Brandox POS',
-    ],
-    image: {
-      src: '/images/work/brandox-digital.png',
-      alt: 'Brandox Digital home page, headed “We build websites & software that grow your business.”',
-      width: 1600,
-      height: 900,
-    },
-    url: 'https://brandox.digital',
   },
 ];
 
@@ -282,7 +223,6 @@ export const process: { title: string; description: string; image: Img }[] = [
 export const navLinks = [
   { href: '#home', label: 'Home' },
   { href: '#work', label: 'Work' },
-  { href: '#brandox', label: 'Brandox' },
   { href: '#services', label: 'Services' },
   { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },

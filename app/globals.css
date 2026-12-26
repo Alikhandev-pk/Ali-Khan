@@ -291,6 +291,7 @@ button, input, textarea { font: inherit; color: inherit; }
   font-size: clamp(48px, 5.8vw, 140px);
   position: relative; z-index: 2;
 }
+.hero__title .line { width: max-content; white-space: nowrap; }
 .hero__intro {
   grid-column: 1; grid-row: 2;
   align-self: end;
@@ -339,20 +340,6 @@ button, input, textarea { font: inherit; color: inherit; }
   max-width: 26ch;
 }
 .hero__social .eyebrow { margin-bottom: 12px; }
-.hero__agency {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 16px;
-  text-decoration: none;
-}
-.hero__agency strong { display: block; font-size: 15px; line-height: 1.2; }
-.hero__agency .small { display: block; margin-top: 0; color: rgba(255, 255, 255, .92); }
-.hero__agency:hover strong { color: var(--yellow); }
-.hero__agency-logo, .agency__logo {
-  display: grid; place-items: center; flex: none;
-  width: 48px; height: 48px;
-  border-radius: 14px;
-  background: var(--white);
-}
 .socials { display: flex; gap: 10px; }
 .social {
   display: grid; place-items: center;
@@ -558,65 +545,6 @@ button, input, textarea { font: inherit; color: inherit; }
   padding-bottom: 2px;
 }
 a.work__link:hover { color: var(--blue); }
-
-/* =========================================================
-   Agency — Brandox Digital
-   ========================================================= */
-.agency__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: center;
-}
-.agency__brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
-.agency__brand .eyebrow { color: var(--yellow); }
-.agency .h2 { margin-bottom: 18px; }
-.agency__tagline {
-  font-size: clamp(20px, 1.9vw, 28px);
-  line-height: 1.3;
-  font-weight: 500;
-  max-width: 30ch;
-  margin-bottom: 16px;
-}
-.agency__desc { color: rgba(255, 255, 255, .92); max-width: 56ch; }
-.agency__label { margin: 28px 0 12px; }
-.agency__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
-
-.pos {
-  padding: clamp(24px, 3vw, 40px);
-  border-radius: var(--radius);
-  background: var(--white);
-  color: var(--black);
-  box-shadow: 0 40px 80px -40px rgba(10, 20, 60, .6);
-}
-.pos__status {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--yellow);
-  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  margin-bottom: 16px;
-}
-.pos__title {
-  font-family: var(--display); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(36px, 3.6vw, 56px); line-height: .95;
-  margin-bottom: 10px;
-}
-.pos__desc { color: var(--muted); margin-bottom: 18px; }
-.pos__features { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-bottom: 24px; }
-.pos__features li {
-  display: flex; align-items: center; gap: 10px;
-  padding: 9px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px; font-weight: 500; line-height: 1.35;
-}
-.pos__features li::before {
-  content: ''; flex: none;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / 100% no-repeat;
-}
-.pos .btn { width: 100%; justify-content: center; }
-.pos :focus-visible { outline-color: var(--black); }
 
 .extras {
   display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
@@ -914,7 +842,6 @@ a.channels__value:hover { color: var(--blue); }
   .case, .case:nth-child(even) { grid-template-columns: 1fr; }
   .case:nth-child(even) .case__media { order: 0; }
   .case__num { font-size: 48px; margin-bottom: 12px; }
-  .agency__grid { grid-template-columns: 1fr; }
   .contact__body { grid-template-columns: 1fr; }
   .channels { grid-template-columns: repeat(2, 1fr); }
   .about__photo { max-width: 360px; }
@@ -955,9 +882,8 @@ a.channels__value:hover { color: var(--blue); }
   .service:nth-child(n), .step:nth-child(n) { margin-top: 0; }
   .service:nth-child(2) .media--tall { aspect-ratio: 3 / 2; }
   .browser__view { aspect-ratio: 4 / 3; }
-  .pos__features { grid-template-columns: 1fr; }
   .channels { grid-template-columns: 1fr; }
-  .agency__actions .btn, .case__links .btn { flex: 1 1 auto; justify-content: center; }
+  .case__links .btn { flex: 1 1 auto; justify-content: center; }
 
   .line--right { text-align: left; }
   .contact__middle { flex-direction: column; align-items: flex-start; margin-top: 28px; }

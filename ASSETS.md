@@ -28,16 +28,14 @@ Full URL pattern: `https://images.unsplash.com/<photo ID>`
 - `anton-latin.woff2` — Anton (SIL Open Font License, see `anton-OFL.txt`)
 - `dm-sans-latin.woff2` — DM Sans, variable 400–700 (SIL Open Font License, see `dm-sans-OFL.txt`)
 
-## Founder photo
+## Ali's photo
 `public/images/ali-khan-web-developer-peshawar.jpg` is Ali Khan's own photo (hero, About Me, Contact and the share image `public/og-image.png`), saved from the original at JPEG quality 92.
 
-## Client work (real projects, from brandox.digital)
+## Client work (real projects)
 | File | Shows |
 | --- | --- |
 | work/visa-consultancy-full-page.webp | Full home page of visa-consultancy.com |
 | work/zindabad-electronics-full-page.webp | Full home page of zindabadelectronics.com |
-| work/brandox-digital.png | Brandox Digital home page (screenshot) |
-| work/brandox-logo.svg | Brandox Digital logo |
 
 ## Google Search Console
 `public/google4b057c22fdaaadd4.html` is the ownership-verification file, kept exactly as downloaded. Do not edit or delete it.

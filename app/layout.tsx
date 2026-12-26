@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { agency, profile, seo } from '@/content/site';
+import { profile, seo } from '@/content/site';
 import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   applicationName: profile.name,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  publisher: agency.name,
+  publisher: profile.name,
   category: 'technology',
   openGraph: {
     type: 'website',

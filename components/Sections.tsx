@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import {
-  agency,
   contact,
   extraServices,
   marquee,
@@ -67,10 +66,9 @@ export function Hero() {
         <h1 className="hero__title" id="hero-title">
           <span className="sr-only">{profile.name}, </span>
           {profile.heroTitle.map((line) => (
-            <span className="line" key={line.text}>
+            <span className="line" key={line}>
               <span className="line__inner" data-anim="hero-line">
-                {line.hidden && <span className="sr-only">{line.hidden}</span>}
-                {line.text}
+                {line}
               </span>
             </span>
           ))}
@@ -108,15 +106,6 @@ export function Hero() {
         </div>
 
         <div className="hero__social" data-anim="hero-fade">
-          <a className="hero__agency" href="#brandox">
-            <span className="hero__agency-logo">
-              <Image src={agency.logo.src} alt="" width={28} height={25} unoptimized />
-            </span>
-            <span>
-              <strong>{agency.name}</strong>
-              <span className="small">Founder &amp; CEO</span>
-            </span>
-          </a>
           {activeSocials.length > 0 && (
             <ul className="socials">
               {activeSocials.map((s) => {
@@ -150,7 +139,7 @@ export function Hero() {
 
 /** Spinning circular label on the hero portrait (decorative; the same facts are in the H1 and intro). */
 function RingBadge() {
-  const text = 'Full-Stack Developer • Peshawar • Brandox Digital • ';
+  const text = 'Full-Stack Developer • Peshawar • Web & Software • ';
   return (
     <div className="ring" aria-hidden="true">
       <svg className="ring__text" viewBox="0 0 200 200" data-anim="ring">
@@ -261,75 +250,12 @@ export function Projects() {
       <SectionHead
         id="work-title"
         title="Selected Work"
-        note={`Real projects for real businesses, designed and built through my agency, ${agency.name}.`}
+        note="Real projects for real businesses, designed and built by me."
       />
       <div className="cases">
         {projects.map((p, i) => (
           <CaseStudy project={p} index={i} key={p.title} />
         ))}
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------- Agency --------------------------------- */
-export function Agency() {
-  const { product } = agency;
-  return (
-    <section className="section panel agency" id="brandox" aria-labelledby="brandox-title">
-      <div className="agency__grid">
-        <div className="agency__main" data-anim="heading">
-          <p className="agency__brand">
-            <span className="agency__logo">
-              <Image src={agency.logo.src} alt="" width={40} height={36} unoptimized />
-            </span>
-            <span className="eyebrow">My agency · Founder &amp; CEO</span>
-          </p>
-          <h2 className="h2" id="brandox-title" data-split>
-            {agency.name}
-          </h2>
-          <p className="agency__tagline">“{agency.tagline}”</p>
-          <p className="agency__desc">{agency.description}</p>
-
-          <h3 className="eyebrow agency__label">Who we work with</h3>
-          <ul className="tags">
-            {agency.industries.map((i) => (
-              <li className="tag" key={i}>
-                {i}
-              </li>
-            ))}
-          </ul>
-
-          <div className="agency__actions">
-            <External className="btn btn--yellow" href={agency.url}>
-              Visit {domainOf(agency.url)} <ArrowIcon />
-            </External>
-            <External className="btn btn--ghost" href={whatsappLink(`Hi, I found Brandox Digital through Ali's portfolio.`)}>
-              <WhatsAppIcon /> Chat on WhatsApp
-            </External>
-          </div>
-        </div>
-
-        <aside className="pos" aria-labelledby="pos-title" data-anim="heading">
-          <span className="pos__status">{product.status}</span>
-          <h3 className="pos__title" id="pos-title">
-            {product.name}
-          </h3>
-          <p className="small pos__desc">{product.description}</p>
-          <ul className="pos__features" data-anim="cards">
-            {product.features.map((f) => (
-              <li key={f} data-anim-item>
-                {f}
-              </li>
-            ))}
-          </ul>
-          <External
-            className="btn btn--black btn--sm"
-            href={whatsappLink(`Hi, I'd like to join the ${product.name} free-trial waitlist.`)}
-          >
-            Join the free-trial waitlist <ArrowIcon />
-          </External>
-        </aside>
       </div>
     </section>
   );
@@ -421,11 +347,6 @@ export function About() {
                 Ali Khan on GitHub <ArrowIcon />
               </External>
             </li>
-            <li>
-              <External className="work__link" href={profile.founderPage}>
-                Founder profile at {agency.name} <ArrowIcon />
-              </External>
-            </li>
           </ul>
           {skills.length > 0 && (
             <>
@@ -459,7 +380,7 @@ export function Process() {
     <section className="section panel process-panel" aria-labelledby="process-title">
       <SectionHead
         id="process-title"
-        title="How We Work"
+        title="How I Work"
         note="Fixed price, design first, support after launch."
       />
       <div className="process__track" aria-hidden="true">
@@ -550,7 +471,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
             </span>
             <p className="small">
               <strong>{profile.name}</strong>
-              <span>Founder, {agency.name}</span>
+              <span>{profile.jobTitle}</span>
             </p>
           </div>
           <p className="small">Tell me about your idea — the consultation is free and the price is fixed.</p>
@@ -627,12 +548,6 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={agency.url} target="_blank" rel="noopener noreferrer">
-                  {domainOf(agency.url)}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
             </ul>
           </div>
         )}
@@ -652,10 +567,7 @@ export function Footer() {
           <span className="dot">.</span>
         </a>
         <p className="small">
-          © {new Date().getFullYear()} {profile.name} · Founder of{' '}
-          <a href={agency.url} target="_blank" rel="noopener noreferrer">
-            {agency.name}
-          </a>
+          © {new Date().getFullYear()} {profile.name}
         </p>
       </div>
     </footer>
