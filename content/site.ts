@@ -152,6 +152,25 @@ export const skills: string[] = [
 
 export const projects: Project[] = [
   {
+    title: 'Siccotel',
+    category: 'Smartphone distribution, manufacturing & retail · Karachi',
+    description:
+      'Corporate website for one of Pakistan’s largest smartphone distributors, bringing its distribution, assembly and retail businesses together in one place.',
+    highlights: [
+      'Interactive regional map of the nationwide network',
+      'Sections for services, assembly, brand partners and news',
+      'Clear enquiry routes for dealers, brands and customers',
+    ],
+    image: {
+      src: '/images/work/siccotel-full-page.webp',
+      alt: 'Full home page of the Siccotel website, headed “Connecting Pakistan. Powering Possibility.”',
+      width: 1440,
+      height: 7860,
+      scroll: true,
+    },
+    url: 'https://siccotel.com',
+  },
+  {
     title: 'Visa Consultancy Experts',
     category: 'Study visa & immigration consultancy · Peshawar & Mardan',
     description: 'A trust-first website that turns study-abroad searches into booked consultations.',

@@ -34,6 +34,7 @@ Full URL pattern: `https://images.unsplash.com/<photo ID>`
 ## Client work (real projects)
 | File | Shows |
 | --- | --- |
+| work/siccotel-full-page.webp | Full home page of siccotel.com |
 | work/visa-consultancy-full-page.webp | Full home page of visa-consultancy.com |
 | work/zindabad-electronics-full-page.webp | Full home page of zindabadelectronics.com |
 
