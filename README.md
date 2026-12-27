@@ -54,9 +54,9 @@ Secrets are used only on the server and are never sent to the browser.
 
 1. Push this folder to a GitHub, GitLab or Bitbucket repository.
 2. In Vercel, choose **Add New → Project** and import the repository. The defaults (framework: Next.js) need no extra configuration.
-3. Optional: under **Settings → Environment Variables**, add the contact-form variables from `.env.example`, including `NEXT_PUBLIC_SITE_URL=https://www.itsalikhan.pro`. Redeploy after changing them.
+3. Optional: under **Settings → Environment Variables**, add the contact-form variables from `.env.example`. Redeploy after changing them.
 
-Canonical, sitemap, robots.txt, structured-data and social-sharing links use `NEXT_PUBLIC_SITE_URL` if set, otherwise `https://www.itsalikhan.pro` from `lib/site-url.ts`. The old `alikhan-dev.vercel.app` address permanently redirects there (see `next.config.ts`).
+Canonical, sitemap, robots.txt, structured-data and social-sharing links all use the address in `lib/site-url.ts`.
 
 ## Motion and accessibility
 
