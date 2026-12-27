@@ -9,6 +9,8 @@ import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, CustomEase, useGSAP);
+// Case study pages use only some of the animated elements, so missing ones are expected.
+gsap.config({ nullTargetWarn: false });
 
 /** Lets the hero show again (see the guard script in app/layout.tsx). */
 const releaseHero = () => document.documentElement.classList.remove('motion-pending');

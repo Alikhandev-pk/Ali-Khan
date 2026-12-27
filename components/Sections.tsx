@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import {
   contact,
+  experience,
   extraServices,
+  faqs,
   marquee,
   navLinks,
   process,
@@ -15,6 +17,7 @@ import {
   type Img,
   type Project,
 } from '@/content/site';
+import { casePath } from '@/lib/structured-data';
 import ContactForm from './ContactForm';
 import { ArrowIcon, WhatsAppIcon, socialIcons } from './Icons';
 
@@ -47,7 +50,7 @@ function SectionHead({ id, title, note, label }: { id: string; title: string; no
   );
 }
 
-function External({ href, className, children, label }: { href: string; className: string; children: React.ReactNode; label?: string }) {
+export function External({ href, className, children, label }: { href: string; className: string; children: React.ReactNode; label?: string }) {
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
       {children}
@@ -186,30 +189,30 @@ export function Marquee() {
 }
 
 /* ---------------------------------- Work ---------------------------------- */
+/** Project screenshot in a browser window. `still` turns off the hover scroll. */
+export function BrowserFrame({ project: p, sizes, still = false }: { project: Project; sizes: string; still?: boolean }) {
+  return (
+    <div className="browser">
+      <div className="browser__bar" aria-hidden="true">
+        <span className="browser__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="browser__url">{domainOf(p.url)}</span>
+      </div>
+      <div className={`browser__view${p.image.scroll && !still ? ' is-scroll' : ''}`}>
+        <Image src={p.image.src} alt={p.image.alt} fill quality={92} sizes={sizes} className="browser__img" />
+      </div>
+    </div>
+  );
+}
+
 function CaseStudy({ project: p, index }: { project: Project; index: number }) {
   return (
     <article className="case" data-anim="project">
       <div className="case__media" data-anim="media" data-tilt>
-        <div className="browser">
-          <div className="browser__bar" aria-hidden="true">
-            <span className="browser__dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="browser__url">{domainOf(p.url)}</span>
-          </div>
-          <div className={`browser__view${p.image.scroll ? ' is-scroll' : ''}`}>
-            <Image
-              src={p.image.src}
-              alt={p.image.alt}
-              fill
-              quality={92}
-              sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 92vw"
-              className="browser__img"
-            />
-          </div>
-        </div>
+        <BrowserFrame project={p} sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 92vw" />
         {p.image.scroll && (
           <span className="case__hint" aria-hidden="true">
             Hover to scroll
@@ -233,11 +236,9 @@ function CaseStudy({ project: p, index }: { project: Project; index: number }) {
           <External className="btn btn--black btn--sm" href={p.url} label={`— ${p.title}`}>
             Visit live site <ArrowIcon />
           </External>
-          {p.caseStudy && (
-            <External className="work__link" href={p.caseStudy} label={`— ${p.title}`}>
-              Read case study <ArrowIcon />
-            </External>
-          )}
+          <a className="work__link" href={casePath(p)}>
+            Read <span className="sr-only">the {p.title}</span> case study <ArrowIcon />
+          </a>
         </div>
       </div>
     </article>
@@ -339,6 +340,28 @@ export function About() {
           <p className="about__lead" data-anim="words">
             {profile.about}
           </p>
+          <h3 className="eyebrow about__label">What I’ve worked on</h3>
+          <ul className="about__work">
+            {experience.map((e) => {
+              const project = projects.find((p) => p.slug === e.project);
+              return (
+                <li key={e.title}>
+                  <strong>{e.title}</strong>
+                  <span>
+                    {e.text}
+                    {project && (
+                      <>
+                        {' '}
+                        <a href={casePath(project)}>Read the {project.title} case study</a>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <h3 className="eyebrow about__label">How I approach a build</h3>
+          <p className="small about__note">{profile.approach}</p>
           <h3 className="eyebrow about__label">Find me online</h3>
           <p className="small about__note">Explore my public repositories and contributions on GitHub.</p>
           <ul className="about__links">
@@ -430,6 +453,25 @@ export function Testimonials() {
   );
 }
 
+/* ----------------------------------- FAQ ---------------------------------- */
+export function Faq() {
+  return (
+    <section className="section wrap" id="faq" aria-labelledby="faq-title">
+      <SectionHead id="faq-title" title="Common Questions" note="Straight answers about my work, prices and support." />
+      <div className="faq">
+        {faqs.map((f, i) => (
+          <details key={f.question} open={i === 0}>
+            <summary>
+              <h3>{f.question}</h3>
+            </summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* --------------------------------- Contact -------------------------------- */
 export function Contact({ formEnabled }: { formEnabled: boolean }) {
   const channels = [
@@ -508,7 +550,9 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
 }
 
 /* --------------------------------- Footer --------------------------------- */
-export function Footer() {
+/** `onHome` is false on case study pages, where section links must lead back to the homepage. */
+export function Footer({ onHome = true }: { onHome?: boolean }) {
+  const base = onHome ? '' : '/';
   return (
     <footer className="footer panel">
       <div className="footer__grid">
@@ -531,7 +575,7 @@ export function Footer() {
           <ul className="footer__list">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+                <a href={`${base}${l.href}`}>{l.label}</a>
               </li>
             ))}
           </ul>
@@ -562,7 +606,7 @@ export function Footer() {
         )}
       </div>
       <div className="footer__bottom">
-        <a className="logo logo--xl" href="#home" aria-label={`${profile.name}, back to top`} data-anim="footer-name">
+        <a className="logo logo--xl" href={onHome ? '#home' : '/'} aria-label={`${profile.name}, ${onHome ? 'back to top' : 'home page'}`} data-anim="footer-name">
           {profile.name.toUpperCase()}
           <span className="dot">.</span>
         </a>

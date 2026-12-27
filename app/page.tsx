@@ -2,20 +2,18 @@ import type { Metadata } from 'next';
 import Motion from '@/components/Motion';
 import SiteHeader from '@/components/SiteHeader';
 import StructuredData from '@/components/StructuredData';
-import { About, Contact, Footer, Hero, Marquee, Process, Projects, Services, Testimonials } from '@/components/Sections';
+import { About, Contact, Faq, Footer, Hero, Marquee, Process, Projects, Services, Testimonials } from '@/components/Sections';
 import { profile, seo } from '@/content/site';
 import { isContactConfigured } from '@/lib/contact';
+import { indexable } from '@/lib/seo';
+import { homeGraph } from '@/lib/structured-data';
 
 /** Homepage SEO. `absolute` skips the layout's title template so the name isn't repeated. */
 export const metadata: Metadata = {
   title: { absolute: seo.title },
   description: seo.description,
   alternates: { canonical: '/' },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
-  },
+  robots: indexable,
   openGraph: {
     type: 'profile',
     url: '/',
@@ -38,7 +36,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <Motion>
-      <StructuredData />
+      <StructuredData data={homeGraph()} />
       <div className="progress" aria-hidden="true">
         <span data-anim="progress" />
       </div>
@@ -54,6 +52,7 @@ export default function Home() {
         <About />
         <Process />
         <Testimonials />
+        <Faq />
         <Contact formEnabled={isContactConfigured()} />
       </main>
       <Footer />

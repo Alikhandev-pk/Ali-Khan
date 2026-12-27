@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { navLinks, profile } from '@/content/site';
 import { ArrowIcon } from './Icons';
 
-export default function SiteHeader() {
+/** `onHome` is false on case study pages, where section links must lead back to the homepage. */
+export default function SiteHeader({ onHome = true }: { onHome?: boolean }) {
+  const base = onHome ? '' : '/';
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('#home');
+  const [active, setActive] = useState(onHome ? '#home' : '#work');
   const toggleRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -59,7 +61,7 @@ export default function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="site-header__bar">
-        <a className="logo" href="#home" data-anim="nav" aria-label={`${profile.name}, back to top`}>
+        <a className="logo" href={onHome ? '#home' : '/'} data-anim="nav" aria-label={`${profile.name}, ${onHome ? 'back to top' : 'home page'}`}>
           {profile.name.toUpperCase()}
           <span className="dot">.</span>
         </a>
@@ -81,7 +83,7 @@ export default function SiteHeader() {
             {navLinks.map((link) => (
               <li key={link.href} data-anim="nav">
                 <a
-                  href={link.href}
+                  href={`${base}${link.href}`}
                   aria-current={active === link.href ? 'true' : undefined}
                   onClick={() => setOpen(false)}
                 >
@@ -92,7 +94,7 @@ export default function SiteHeader() {
           </ul>
         </nav>
 
-        <a className="btn btn--yellow btn--sm site-header__cta" href="#contact" data-anim="nav">
+        <a className="btn btn--yellow btn--sm site-header__cta" href={`${base}#contact`} data-anim="nav">
           Hire Me <ArrowIcon />
         </a>
       </div>

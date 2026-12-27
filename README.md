@@ -29,7 +29,8 @@ Almost everything you'll want to change is in **`content/site.ts`**:
 - **Confirmed details** — name, role, introduction, About text, services.
 - **Contact details** — `contact` (phone, email, WhatsApp, location) and the `socials` URLs. Empty values are hidden automatically.
 - **Skills** — please confirm or edit the list.
-- **Projects** — real client work: title, category, a one-line description, 3 highlights, screenshot, live `url` and optional `caseStudy` link.
+- **Projects** — real client work: title, category, a one-line description, 3 highlights, screenshot, live `url` and `slug`. Each project needs a matching entry in **`content/case-studies.ts`**, which becomes the page at `/work/<slug>`.
+- **Experience and FAQs** — `experience` and `faqs`. State only what is true today. When homepage text changes, also update `seo.updated`.
 - **Marquee** — the words in the scrolling band under the hero.
 - **Testimonials** — the section stays hidden until you add real, permission-given quotes.
 - **Workspace gallery** — illustrative stock photos; swap in your own when ready.
