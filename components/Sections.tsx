@@ -512,7 +512,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
         <div className="contact__note" data-anim="contact-fade">
           <div className="contact__me">
             <span className="contact__avatar">
-              <Image src={profile.portrait.src} alt="" fill quality={90} sizes="120px" />
+              <Image src={profile.portrait.src} alt={`Portrait of ${profile.name}`} fill quality={90} sizes="120px" />
             </span>
             <p className="small">
               <strong>{profile.name}</strong>
