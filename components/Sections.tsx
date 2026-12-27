@@ -237,7 +237,10 @@ function CaseStudy({ project: p, index }: { project: Project; index: number }) {
             Visit live site <ArrowIcon />
           </External>
           <a className="work__link" href={casePath(p)}>
-            Read <span className="sr-only">the {p.title}</span> case study <ArrowIcon />
+            <span>
+              Read <span className="sr-only">the {p.title} </span>case study
+            </span>{' '}
+            <ArrowIcon />
           </a>
         </div>
       </div>
@@ -341,11 +344,11 @@ export function About() {
             {profile.about}
           </p>
           <h3 className="eyebrow about__label">What I’ve worked on</h3>
-          <ul className="about__work">
+          <ul className="about__work" data-anim="cards">
             {experience.map((e) => {
               const project = projects.find((p) => p.slug === e.project);
               return (
-                <li key={e.title}>
+                <li key={e.title} data-anim-item>
                   <strong>{e.title}</strong>
                   <span>
                     {e.text}
@@ -400,7 +403,7 @@ export function About() {
 /* --------------------------------- Process -------------------------------- */
 export function Process() {
   return (
-    <section className="section panel process-panel" aria-labelledby="process-title">
+    <section className="section panel process-panel" data-anim="panel" aria-labelledby="process-title">
       <SectionHead
         id="process-title"
         title="How I Work"
@@ -458,9 +461,9 @@ export function Faq() {
   return (
     <section className="section wrap" id="faq" aria-labelledby="faq-title">
       <SectionHead id="faq-title" title="Common Questions" note="Straight answers about my work, prices and support." />
-      <div className="faq">
+      <div className="faq" data-anim="cards">
         {faqs.map((f, i) => (
-          <details key={f.question} open={i === 0}>
+          <details key={f.question} open={i === 0} data-anim-item>
             <summary>
               <h3>{f.question}</h3>
             </summary>
@@ -520,9 +523,9 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
         </div>
       </div>
       <div className="contact__body">
-        <ul className="channels" aria-label="Contact details">
+        <ul className="channels" aria-label="Contact details" data-anim="cards">
           {channels.map((c) => (
-            <li key={c.label}>
+            <li key={c.label} data-anim-item>
               <span className="eyebrow">{c.label}</span>
               {c.external ? (
                 <External className="channels__value" href={c.href} label={`— ${c.label}`}>
@@ -536,7 +539,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
             </li>
           ))}
           {contact.location && (
-            <li>
+            <li data-anim-item>
               <span className="eyebrow">Based in</span>
               <span className="channels__value channels__value--plain">{contact.location}</span>
               {contact.hours && <span className="small">{contact.hours}</span>}
@@ -554,7 +557,7 @@ export function Contact({ formEnabled }: { formEnabled: boolean }) {
 export function Footer({ onHome = true }: { onHome?: boolean }) {
   const base = onHome ? '' : '/';
   return (
-    <footer className="footer panel">
+    <footer className="footer panel" data-anim="panel">
       <div className="footer__grid">
         <div>
           <p className="eyebrow">Start a project</p>

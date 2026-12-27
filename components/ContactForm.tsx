@@ -92,7 +92,7 @@ export default function ContactForm({ enabled, whatsapp }: { enabled: boolean; w
   });
 
   return (
-    <form className="form" id="contact-form" noValidate onSubmit={onSubmit} aria-describedby={enabled ? undefined : 'form-setup'}>
+    <form className="form" data-anim="heading" id="contact-form" noValidate onSubmit={onSubmit} aria-describedby={enabled ? undefined : 'form-setup'}>
       {!enabled && (
         <p className="form__setup" id="form-setup">
           Your message opens in <strong>WhatsApp</strong>, ready to send — the quickest way to reach me.

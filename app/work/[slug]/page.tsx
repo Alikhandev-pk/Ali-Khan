@@ -73,7 +73,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <main id="main">
         <article>
           <header className="panel study-hero">
-            <nav aria-label="Breadcrumb">
+            <nav aria-label="Breadcrumb" data-anim="hero-fade">
               <ol className="crumbs small">
                 <li>
                   <a href={home}>{profile.name}</a>
@@ -84,18 +84,26 @@ export default async function CaseStudyPage({ params }: Props) {
                 <li aria-current="page">{project.title}</li>
               </ol>
             </nav>
-            <p className="eyebrow study-hero__cat">{project.category}</p>
+            <p className="eyebrow study-hero__cat" data-anim="hero-fade">{project.category}</p>
             <h1 className="h2">
-              {project.title} <span className="sr-only">case study</span>
+              <span className="line">
+                <span className="line__inner" data-anim="hero-line">
+                  {project.title} <span className="sr-only">case study</span>
+                </span>
+              </span>
             </h1>
-            <p className="study-hero__lead">{study.summary}</p>
-            <External className="btn btn--yellow" href={project.url} label={`— ${project.title}`}>
-              Visit live site <ArrowIcon />
-            </External>
+            <p className="study-hero__lead" data-anim="hero-fade">
+              {study.summary}
+            </p>
+            <div data-anim="hero-fade">
+              <External className="btn btn--yellow" href={project.url} label={`— ${project.title}`}>
+                Visit live site <ArrowIcon />
+              </External>
+            </div>
           </header>
 
           <div className="section wrap study">
-            <aside className="study__side" aria-label="Project details">
+            <aside className="study__side" aria-label="Project details" data-anim="heading">
               <dl className="study__facts">
                 {study.facts.map((f) => (
                   <div key={f.label}>
@@ -117,9 +125,11 @@ export default async function CaseStudyPage({ params }: Props) {
             </aside>
 
             <div className="study__body">
-              <BrowserFrame project={project} sizes="(min-width: 1360px) 860px, (min-width: 1024px) 64vw, 92vw" still />
+              <div data-anim="heading">
+                <BrowserFrame project={project} sizes="(min-width: 1360px) 860px, (min-width: 1024px) 64vw, 92vw" still />
+              </div>
               {study.sections.map((s) => (
-                <section key={s.heading}>
+                <section key={s.heading} data-anim="heading">
                   <h2 className="study__h">{s.heading}</h2>
                   {s.paragraphs.map((text) => (
                     <p key={text}>{text}</p>

@@ -46,7 +46,7 @@ export default function Motion({ children }: { children: React.ReactNode }) {
           const hero = gsap
             .timeline({ defaults: { ease: 'ak' } })
             .from(q('[data-anim="nav"]'), { y: -16, autoAlpha: 0, duration: 0.8, stagger: 0.05 })
-            .from(q('.hero [data-anim="hero-line"]'), { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.1)
+            .from(q('[data-anim="hero-line"]'), { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.1)
             .from(q('[data-anim="hero-portrait"]'), { y: 90, autoAlpha: 0, duration: 1.5 }, 0.2)
             .from(q('.hero__frame img'), { scale: 1.35, duration: 2 }, 0.2)
             .from(q('[data-anim="hero-fade"]'), { y: 24, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.5)
@@ -189,6 +189,20 @@ export default function Motion({ children }: { children: React.ReactNode }) {
             );
           }
 
+          /* Blue panels grow into place as they arrive */
+          q('[data-anim="panel"]').forEach((el) => {
+            gsap.fromTo(
+              el,
+              { scale: 0.94 },
+              { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'clamp(top 55%)', scrub: 0.5 } },
+            );
+          });
+
+          /* Opening an answer changes the page height, so later triggers need new positions */
+          q('.faq details').forEach((el) => {
+            listen(el, 'toggle', () => gsap.delayedCall(0.5, () => ScrollTrigger.refresh()));
+          });
+
           /* Contact headline */
           const contact = q('#contact')[0];
           if (contact) {
@@ -257,6 +271,29 @@ export default function Motion({ children }: { children: React.ReactNode }) {
               yTo(0);
             }));
           });
+
+          /* Hero depth: the portrait and badge drift in opposite directions with the pointer */
+          const heroEl = scope.current?.querySelector('.hero');
+          const frame = heroEl?.querySelector('.hero__frame');
+          const ring = heroEl?.querySelector('.ring');
+          if (heroEl && frame && ring) {
+            const frameX = gsap.quickTo(frame, 'x', { duration: 1, ease: 'power3.out' });
+            const ringX = gsap.quickTo(ring, 'x', { duration: 0.8, ease: 'power3.out' });
+            const ringY = gsap.quickTo(ring, 'y', { duration: 0.8, ease: 'power3.out' });
+            listen(heroEl, 'pointermove', safe((e) => {
+              const { clientX, clientY } = e as PointerEvent;
+              const nx = clientX / window.innerWidth - 0.5;
+              const ny = clientY / window.innerHeight - 0.5;
+              frameX(nx * 18);
+              ringX(nx * -36);
+              ringY(ny * -28);
+            }));
+            listen(heroEl, 'pointerleave', safe(() => {
+              frameX(0);
+              ringX(0);
+              ringY(0);
+            }));
+          }
 
           gsap.utils.toArray<HTMLElement>('[data-tilt]', scope.current).forEach((el) => {
             gsap.set(el, { transformPerspective: 1200 });
