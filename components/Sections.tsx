@@ -115,7 +115,7 @@ export function Hero() {
                 const Icon = socialIcons[s.label];
                 return (
                   <li key={s.label}>
-                    <a className="social" href={s.url} target="_blank" rel="noopener noreferrer" data-magnetic>
+                    <a className="social" href={s.url} target="_blank" rel="me noopener noreferrer" data-magnetic>
                       <Icon />
                       <span className="sr-only">{s.label} (opens in a new tab)</span>
                     </a>
@@ -589,7 +589,7 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
             <ul className="footer__list">
               {activeSocials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  <a href={s.url} target="_blank" rel="me noopener noreferrer">
                     {s.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>

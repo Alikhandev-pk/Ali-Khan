@@ -37,7 +37,7 @@ const person = {
   image: portrait,
   jobTitle: profile.jobTitle,
   description: profile.about,
-  disambiguatingDescription: 'Full-stack developer based in Peshawar, Pakistan',
+  disambiguatingDescription: 'Full-stack web developer based in Peshawar, Pakistan',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Peshawar',
@@ -61,6 +61,8 @@ const website = {
   '@id': ids.website,
   url: `${siteUrl}/`,
   name: profile.name,
+  // Used by Google to pick a site name when the plain name is too common
+  alternateName: ['Ali Khan – Full-Stack Developer', 'itsalikhan.pro'],
   inLanguage: 'en',
   publisher: ref(ids.person),
 };

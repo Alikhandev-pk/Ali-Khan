@@ -63,9 +63,9 @@ export const profile = {
 /* ------------------------------------------------------------------ */
 
 export const seo = {
-  title: 'Ali Khan | Full-Stack Developer in Peshawar',
+  title: 'Ali Khan | Full-Stack Web Developer in Peshawar, Pakistan',
   description:
-    'Ali Khan is a full-stack developer in Peshawar. Explore his e-commerce, ERP and POS projects and find him on GitHub.',
+    'Ali Khan is a full-stack web developer in Peshawar, Pakistan. He builds online stores, business websites, ERP and POS software. See his work and get in touch.',
   /** Date of the last real change to the homepage text (sitemap and structured data). */
   updated: '2026-12-27',
   shareImage: { url: '/og-image.png', width: 1200, height: 630, alt: 'Ali Khan, full-stack developer in Peshawar' },
