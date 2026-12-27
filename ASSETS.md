@@ -43,3 +43,6 @@ Full URL pattern: `https://images.unsplash.com/<photo ID>`
 
 ## Google Search Console
 `public/google4b057c22fdaaadd4.html` is the ownership-verification file, kept exactly as downloaded. Do not edit or delete it.
+
+## Bing Webmaster Tools
+`public/BingSiteAuth.xml` is the ownership-verification file, kept exactly as downloaded. Do not edit or delete it.
