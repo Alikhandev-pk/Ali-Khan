@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   creator: profile.name,
   publisher: profile.name,
   category: 'technology',
+  // Bing Webmaster Tools ownership (same code as public/BingSiteAuth.xml). Keep both.
+  verification: { other: { 'msvalidate.01': '9C23CDBB2941A929048FC10896A30859' } },
   // Fixed addresses in /public, because Google asks for a favicon URL that doesn't change.
   icons: {
     icon: [
