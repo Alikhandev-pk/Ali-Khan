@@ -32,6 +32,14 @@ export const metadata: Metadata = {
   creator: profile.name,
   publisher: profile.name,
   category: 'technology',
+  // Fixed addresses in /public, because Google asks for a favicon URL that doesn't change.
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48', type: 'image/x-icon' },
+      ...[16, 32, 48, 192, 512].map((n) => ({ url: `/icon-${n}x${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
+    ],
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+  },
   openGraph: {
     type: 'website',
     siteName: profile.name,
