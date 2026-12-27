@@ -27,7 +27,7 @@ Other scripts:
 Almost everything you'll want to change is in **`content/site.ts`**:
 
 - **Confirmed details** — name, role, introduction, About text, services.
-- **To fill in** — `contact.email`, `contact.location`, and the `socials` URLs. Empty values are hidden automatically.
+- **Contact details** — `contact` (phone, email, WhatsApp, location) and the `socials` URLs. Empty values are hidden automatically.
 - **Skills** — please confirm or edit the list.
 - **Projects** — real client work: title, category, a one-line description, 3 highlights, screenshot, live `url` and optional `caseStudy` link.
 - **Marquee** — the words in the scrolling band under the hero.
@@ -53,9 +53,9 @@ Secrets are used only on the server and are never sent to the browser.
 
 1. Push this folder to a GitHub, GitLab or Bitbucket repository.
 2. In Vercel, choose **Add New → Project** and import the repository. The defaults (framework: Next.js) need no extra configuration.
-3. Optional: under **Settings → Environment Variables**, add the contact-form variables from `.env.example`, plus `NEXT_PUBLIC_SITE_URL` once you have a custom domain. Redeploy after changing them.
+3. Optional: under **Settings → Environment Variables**, add the contact-form variables from `.env.example`, including `NEXT_PUBLIC_SITE_URL=https://www.itsalikhan.pro`. Redeploy after changing them.
 
-Social-sharing links use `NEXT_PUBLIC_SITE_URL` if set, otherwise the production URL Vercel provides.
+Canonical, sitemap, robots.txt, structured-data and social-sharing links use `NEXT_PUBLIC_SITE_URL` if set, otherwise `https://www.itsalikhan.pro` from `lib/site-url.ts`. The old `alikhan-dev.vercel.app` address permanently redirects there (see `next.config.ts`).
 
 ## Motion and accessibility
 

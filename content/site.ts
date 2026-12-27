@@ -106,12 +106,12 @@ export const extraServices: string[] = [
 
 export const contact = {
   /** Empty = no email shown anywhere. */
-  email: '',
+  email: 'alikhan.dev01@gmail.com',
   /** Digits only, with country code — used for wa.me links. */
   whatsapp: '923340998222',
   whatsappLabel: '+92 334 0998222',
-  phone: '+923499212544',
-  phoneLabel: '+92 349 9212544',
+  phone: '+923195411216',
+  phoneLabel: '+92 319 5411216',
   location: 'Peshawar, Pakistan',
   hours: 'Mon–Sat, 10 AM – 7 PM',
 };
@@ -124,10 +124,10 @@ export type SocialLabel = 'WhatsApp' | 'Instagram' | 'Facebook' | 'GitHub' | 'Li
 /** Only links with a URL are shown. Empty ones are hidden automatically. */
 export const socials: { label: SocialLabel; url: string }[] = [
   { label: 'WhatsApp', url: whatsappLink() },
-  { label: 'Instagram', url: '' },
-  { label: 'Facebook', url: '' },
+  { label: 'Instagram', url: 'https://www.instagram.com/alikhan_developer/' },
+  { label: 'Facebook', url: 'https://www.facebook.com/iamalikhan.dev' },
   { label: 'GitHub', url: profile.github },
-  { label: 'LinkedIn', url: '' }, // e.g. 'https://www.linkedin.com/in/your-profile'
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ali-khan-78a994382/' },
 ];
 
 /** Scrolling ticker under the hero. */
