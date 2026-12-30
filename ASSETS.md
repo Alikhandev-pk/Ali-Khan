@@ -32,7 +32,7 @@ Full URL pattern: `https://images.unsplash.com/<photo ID>`
 `public/images/ali-khan-web-developer-peshawar.jpg` is Ali Khan's own photo (hero, About Me, Contact and the share image `public/og-image.png`), saved from the original at JPEG quality 92.
 
 ## Favicon and app icons
-`public/favicon.ico` (16, 32 and 48px), `public/icon-*.png` and `public/apple-touch-icon.png` are crops of Ali's photo above: cropped and resized only, not retouched. The favicons are circles on a transparent background. The Apple icon is a full square because iOS rounds the corners itself. Keep these file names, since Google needs a stable favicon address.
+`public/favicon.ico` (16, 32, 48 and 96px), `public/icon-*.png` and `public/apple-touch-icon.png` are crops of Ali's photo above: a tight crop centred on the face, slightly brightened so it reads at small sizes, not retouched. The favicons are circles on a transparent background. The Apple icon is a full square because iOS rounds the corners itself. Keep these file names, since Google needs a stable favicon address.
 
 ## Client work (real projects)
 | File | Shows |
